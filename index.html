@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MWindows｜自動追蹤 + 自動巡邏</title>
-<meta name="description" content="MWindows：按一下開始，自動偵測畫面、自動追蹤；內建自動巡邏，追蹤時自動暫停、結束後接著巡邏。">
+<title>MWindows｜自動圖形追蹤 + 驗證碼自動輸入 + 自動巡邏</title>
+<meta name="description" content="MWindows：按一下開始，自動偵測畫面、自動圖形追蹤；遇到驗證碼自動辨識並輸入；內建自動巡邏，圖形追蹤時自動暫停、結束後接著巡邏。">
 <link rel="icon" href="assets/logo.png">
 <!--
   ★ 要改的地方只有這兩個連結（搜尋 DOWNLOAD_URL / LINE_URL）：
@@ -41,7 +41,7 @@ nav .links a:hover{color:var(--text)}
 .btn.line{background:#06c755;color:#fff}
 /* hero */
 .hero{overflow:hidden;padding:44px 0 36px;background:radial-gradient(900px 500px at 80% -10%,rgba(79,140,255,.25),transparent),radial-gradient(700px 400px at 0% 20%,rgba(61,220,151,.15),transparent)}
-.hero .wrap{display:grid;grid-template-columns:1fr 300px 1.05fr;gap:40px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(61,220,151,.12);color:var(--accent);font-size:14px;font-weight:700;border:1px solid rgba(61,220,151,.35)}
 h1{font-size:44px;line-height:1.25;margin:16px 0 14px;letter-spacing:.5px}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -49,12 +49,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .note{margin-top:14px;color:var(--muted);font-size:14px}
 .shot{justify-self:center;position:relative}
-.shot img{width:100%;max-width:300px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line);display:block}
+.shot img{width:100%;height:auto;max-width:340px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line);display:block}
 .shot::before{content:"";position:absolute;inset:-20px;background:radial-gradient(closest-side,rgba(79,140,255,.35),transparent);z-index:-1}
-.demo{text-align:center}
-.demo h2{font-size:22px;margin:0 0 4px}
-.demo .sub{margin:0 0 14px;font-size:15px}
-@media (max-width:1100px){.hero .wrap{grid-template-columns:1fr 1fr}.hero .wrap>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}h1{font-size:34px}.shot img{max-width:280px}}
 /* sections */
 section{padding:44px 0;border-top:1px solid var(--line)}
@@ -69,6 +65,15 @@ h2{font-size:28px;margin:0 0 4px}
 .card .ic{font-size:28px;line-height:1}
 .card h3{margin:12px 0 6px;font-size:19px}
 .card p{margin:0;color:var(--muted)}
+/* captcha */
+.capshots{margin-bottom:18px}
+.capshots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.capshots img{display:block;width:100%;height:auto;aspect-ratio:3.2;object-fit:cover}
+.capshots figcaption{padding:12px 18px;color:var(--muted);font-size:15px}
+/* videos */
+.vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vids video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
+.vids figcaption{padding:12px 18px;color:var(--muted);font-size:15px}
 /* steps */
 .steps{counter-reset:s;display:grid;gap:14px}
 .step{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -87,8 +92,6 @@ b.ui{color:var(--text)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
 .faqgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
 @media (max-width:860px){.steps.c2,.steps.c3,.split,.faqgrid{grid-template-columns:1fr}}
-.video{max-width:640px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px var(--line);background:#000}
-.video video{display:block;width:100%;height:auto}
 /* tabs-like two columns for features */
 .mode h3{font-size:22px}
 .mode ol{color:var(--muted);padding-left:20px;margin:10px 0 0}
@@ -122,8 +125,9 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo.png" alt="">MWindows</a>
     <div class="links">
-      <a href="#demo">展示</a>
       <a href="#features">特色</a>
+      <a href="#videos">影片</a>
+      <a href="#captcha">驗證碼</a>
       <a href="#install">安裝</a>
       <a href="#start">快速開始</a>
       <a href="#patrol">巡邏設定</a>
@@ -138,22 +142,15 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="wrap">
     <div>
       <span class="badge">最新版 v3.27 · Windows</span>
-      <h1>按一下「開始」<br><em>追蹤交給 MWindows</em></h1>
-      <p class="lead">自動偵測畫面、自動接手追蹤，結束後滑鼠立刻還給你。<br>內建自動巡邏，一個視窗、一組啟用碼全部搞定。</p>
+      <h1>按一下「開始」<br><em>圖形追蹤交給 MWindows</em></h1>
+      <p class="lead">自動偵測畫面、自動接手圖形追蹤，結束後滑鼠立刻還給你。<br>遇到驗證碼也會自動辨識、自動輸入。<br>內建自動巡邏，一個視窗、一組啟用碼全部搞定。</p>
       <div class="cta">
         <a class="btn primary" id="dl" href="#install" data-href="DOWNLOAD_URL">⬇ 下載最新版</a>
         <a class="btn line" href="https://lin.ee/NeJcPBY" target="_blank" rel="noopener">加 LINE 好友購買</a>
       </div>
       <p class="note">加入 LINE 官方好友即可購買啟用碼，完整功能都能用。</p>
     </div>
-    <div class="shot"><img src="assets/screenshot.png" alt="MWindows 程式畫面"></div>
-    <div class="demo" id="demo">
-      <h2>實際展示</h2>
-      <p class="sub">按下「開始」之後，全程自動追蹤。</p>
-      <div class="video">
-        <video src="assets/demo.mp4" poster="assets/demo_poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-    </div>
+    <div class="shot"><img src="assets/screenshot_v376.png" width="760" height="1500" alt="MWindows 程式畫面"></div>
   </div>
 </header>
 
@@ -162,13 +159,42 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <h2>為什麼選 MWindows</h2>
     <p class="sub">不用調參數、不用看教學影片，打開就能用。</p>
     <div class="grid g3">
-      <div class="card"><div class="ic">🎯</div><h3>一鍵自動追蹤</h3><p>按「開始」後自動偵測遊戲畫面，需要時自動接手滑鼠，穩定又精準。</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>一鍵自動圖形追蹤</h3><p>按「開始」後自動偵測遊戲畫面，需要時自動接手滑鼠，穩定又精準。</p></div>
+      <div class="card"><div class="ic">🔤</div><h3>驗證碼自動輸入</h3><p>跳出驗證碼時自動辨識文字、填入答案並按下確定。</p></div>
       <div class="card"><div class="ic">🛡️</div><h3>隨時拿回控制</h3><p>按「停止」或按住 <kbd>Esc</kbd> 約半秒，滑鼠馬上還給你，完全不卡手。</p></div>
-      <div class="card"><div class="ic">🔁</div><h3>內建自動巡邏</h3><p>自訂定點、順序、繩子與技能鍵，可逐點指定哪些點放技能、也能定時自動休息；需要追蹤時自動暫停巡邏，結束後接著巡。</p></div>
+      <div class="card"><div class="ic">🔁</div><h3>內建自動巡邏</h3><p>自訂定點、順序、繩子與技能鍵，可逐點指定哪些點放技能、也能定時自動休息；需要圖形追蹤時自動暫停巡邏，結束後接著巡。</p></div>
       <div class="card"><div class="ic">☁️</div><h3>辨識資料持續更新</h3><p>辨識資料會自動更新，越用越準，不必重新下載安裝。</p></div>
       <div class="card"><div class="ic">🗺️</div><h3>多張地圖、匯出匯入</h3><p>每張地圖一組路線，可匯出成檔案，搬到另一台電腦直接匯入使用。</p></div>
-      <div class="card"><div class="ic">🚦</div><h3>狀態一眼看懂</h3><p>紅綠黃燈號顯示目前狀態，視窗位置自動記住，開了就能繼續。</p></div>
+      <div class="card" style="grid-column:1/-1"><div class="ic">🚦</div><h3>狀態一眼看懂</h3><p>紅綠黃燈號顯示目前狀態，視窗位置自動記住，開了就能繼續。</p></div>
     </div>
+  </div>
+</section>
+
+<section id="videos" class="alt">
+  <div class="wrap">
+    <h2>使用示意影片</h2>
+    <p class="sub">三個功能各一支短片，點一下就能播放。</p>
+    <div class="grid g3 vids">
+      <figure><video src="assets/video_track.mp4" poster="assets/video_track_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">圖形追蹤</b><br>按「開始」後自動待命，圖形出現就自動跟隨。</figcaption></figure>
+      <figure><video src="assets/video_captcha.mp4" poster="assets/video_captcha_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">驗證碼自動輸入</b><br>自動辨識文字、填入答案、按下確定。</figcaption></figure>
+      <figure><video src="assets/video_patrol.mp4" poster="assets/video_patrol_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">自動巡邏</b><br>設定定點、順序和繩子，按 F10 開始循環；也可以在每個定點站著打怪。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="captcha">
+  <div class="wrap">
+    <h2>驗證碼自動輸入</h2>
+    <p class="sub">「<b class="ui">自動解文字</b>」預設已勾選，按「開始」之後就會自動待命。</p>
+    <div class="grid g2 capshots">
+      <figure><img src="assets/captcha_before.png" alt="遊戲跳出驗證碼的畫面" width="822" height="252" loading="lazy"><figcaption>跳出驗證碼</figcaption></figure>
+      <figure><img src="assets/captcha_after.png" alt="驗證碼通過後的畫面" width="792" height="252" loading="lazy"><figcaption>程式自動輸入後，通過驗證</figcaption></figure>
+    </div>
+    <div class="steps c2">
+      <div class="step"><div><h3>自動偵測</h3><p>驗證碼一出現就會發現，並先暫停巡邏，避免按鍵互相干擾。</p></div></div>
+      <div class="step"><div><h3>辨識並輸入</h3><p>辨識畫面上的文字，填入答案，按下「<b class="ui">確定</b>」。</p></div></div>
+    </div>
+    <div class="tip">驗證碼出現時，請不要操作鍵盤和滑鼠，並先切換成英文輸入法。辨識無法保證每次都正確；想自己輸入時，按「<b class="ui">停止</b>」即可。</div>
   </div>
 </section>
 
@@ -204,21 +230,27 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section id="start">
   <div class="wrap">
     <h2>快速開始</h2>
-    <p class="sub">程式有兩個功能，都要先完成「啟用」。</p>
-    <div class="grid g2">
-      <div class="card mode"><div class="ic">🎯</div><h3>追蹤</h3>
+    <p class="sub">程式有三個功能，都要先完成「啟用」。按一次「開始」，圖形追蹤和驗證碼自動輸入會一起待命。</p>
+    <div class="grid g3">
+      <div class="card mode"><div class="ic">🎯</div><h3>圖形追蹤</h3>
         <ol>
           <li>讓遊戲畫面完整顯示在螢幕上，不要被其他視窗擋住。</li>
-          <li>按上方的「<b class="ui">開始</b>」，程式會自動偵測畫面並接手追蹤。</li>
+          <li>按上方的「<b class="ui">開始</b>」，程式會自動偵測畫面並接手圖形追蹤。</li>
           <li>按「<b class="ui">停止</b>」或<b class="ui">按住</b> <kbd>Esc</kbd> 約半秒結束，滑鼠立刻還給你。</li>
+        </ol></div>
+      <div class="card mode"><div class="ic">🔤</div><h3>驗證碼自動輸入</h3>
+        <ol>
+          <li>確認「<b class="ui">自動解文字</b>」有勾選（預設已勾選），輸入法切成英文。</li>
+          <li>按上方的「<b class="ui">開始</b>」，驗證碼出現時會自動辨識、填入答案並按下確定。</li>
+          <li>輸入時不要動鍵盤和滑鼠；想自己輸入就按「<b class="ui">停止</b>」。</li>
         </ol></div>
       <div class="card mode"><div class="ic">🔁</div><h3>自動巡邏</h3>
         <ol>
           <li>照下方「巡邏設定教學」把路線設定好。</li>
-          <li>按「<b class="ui">啟動 (F10)</b>」或鍵盤 <kbd>F10</kbd> 開始（同時開啟追蹤）。</li>
+          <li>按「<b class="ui">啟動 (F10)</b>」或鍵盤 <kbd>F10</kbd> 開始（同時開啟圖形追蹤和驗證碼自動輸入）。</li>
           <li>按「<b class="ui">停止 (F12)</b>」或鍵盤 <kbd>F12</kbd> 停止。</li>
         </ol>
-        <p style="color:var(--muted);margin-top:10px">巡邏中需要追蹤時會自動暫停巡邏、切去追蹤，結束後再接著巡邏。</p></div>
+        <p style="color:var(--muted);margin-top:10px">巡邏中遇到圖形或驗證碼時會自動暫停巡邏，處理完再接著巡邏。</p></div>
     </div>
     <div class="lights">
       <span><i class="dot" style="background:#e5484d"></i>紅 = 已停止</span>
@@ -265,8 +297,8 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <h2>方案與價格</h2>
     <p class="sub">兩種方案都是完整功能，透過 LINE 官方帳號購買。</p>
     <div class="grid g2" style="max-width:760px">
-      <div class="card price"><h3>週卡</h3><div class="amount">NT$ 250 <small>/ 7 天</small></div><ul><li>完整功能：追蹤 + 自動巡邏</li><li>辨識資料持續更新</li><li>適合短期體驗</li></ul><a class="btn ghost" href="https://lin.ee/NeJcPBY" target="_blank" rel="noopener">LINE 購買</a></div>
-      <div class="card price hot"><span class="pick">最划算</span><h3>月卡</h3><div class="amount">NT$ 700 <small>/ 30 天</small></div><ul><li>完整功能：追蹤 + 自動巡邏</li><li>辨識資料持續更新</li><li>平均每天不到 24 元</li></ul><a class="btn primary" href="https://lin.ee/NeJcPBY" target="_blank" rel="noopener">LINE 購買</a></div>
+      <div class="card price"><h3>週卡</h3><div class="amount">NT$ 250 <small>/ 7 天</small></div><ul><li>完整功能：圖形追蹤 + 驗證碼 + 自動巡邏</li><li>辨識資料持續更新</li><li>適合短期體驗</li></ul><a class="btn ghost" href="https://lin.ee/NeJcPBY" target="_blank" rel="noopener">LINE 購買</a></div>
+      <div class="card price hot"><span class="pick">最划算</span><h3>月卡</h3><div class="amount">NT$ 700 <small>/ 30 天</small></div><ul><li>完整功能：圖形追蹤 + 驗證碼 + 自動巡邏</li><li>辨識資料持續更新</li><li>平均每天不到 24 元</li></ul><a class="btn primary" href="https://lin.ee/NeJcPBY" target="_blank" rel="noopener">LINE 購買</a></div>
     </div>
     <p class="fine">※ 本商品為數位商品（啟用碼），<b class="ui">一經售出恕不退款、不退換</b>。購買即表示您已閱讀並同意下方<a href="#disclaimer">免責聲明</a>。</p>
   </div>
@@ -283,6 +315,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <details><summary>按了按鍵沒反應／設技能讀不到</summary><p>請把輸入法切成英文再試一次。</p></details>
 </div><div>
     <details><summary>滑鼠控制不到遊戲</summary><p>遊戲若以系統管理員執行，請讓 MWindows 也以系統管理員執行（開啟時那題按「是」，或對 MWindows.exe 按右鍵「以系統管理員身分執行」）。</p></details>
+    <details><summary>驗證碼沒有自動輸入或答錯？</summary><p>請確認已按「開始」、遊戲畫面沒有被其他視窗擋住、輸入法是英文，而且輸入時沒有動鍵盤和滑鼠。辨識無法保證每次都正確，仍有問題請透過 LINE 聯絡我們。</p></details>
     <details><summary>要不要另外下載更新？</summary><p>辨識資料會自動更新；只有程式本身改版時才需要下載新版 .zip。</p></details>
     <details><summary>資料與隱私</summary><p>程式會連線驗證啟用碼，並將遊戲部分畫面資料加密回傳以改善辨識；不會收集遊戲畫面以外的螢幕內容、檔案或個人資料。</p></details>
 </div></div>
@@ -325,6 +358,14 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   var DOWNLOAD_URL = "https://github.com/tonyhub2026/MWindows/releases/download/v3.27/MWindows.v3.27.zip";
   if (DOWNLOAD_URL) document.querySelectorAll('[data-href="DOWNLOAD_URL"]').forEach(function(a){
     a.href = DOWNLOAD_URL; a.target = "_blank"; a.rel = "noopener";
+  });
+  // 示意影片有配樂：音量調小一點，而且一次只播一支
+  var vids = document.querySelectorAll(".vids video");
+  vids.forEach(function(v){
+    v.volume = 0.6;
+    v.addEventListener("play", function(){
+      vids.forEach(function(o){ if (o !== v) o.pause(); });
+    });
   });
 </script>
 </body>
