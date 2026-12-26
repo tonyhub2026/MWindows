@@ -70,6 +70,9 @@ h2{font-size:28px;margin:0 0 4px}
 .capshots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .capshots img{display:block;width:100%;height:auto;aspect-ratio:3.2;object-fit:cover}
 .capshots figcaption{padding:12px 18px;color:var(--muted);font-size:15px}
+.capshots.gray img{aspect-ratio:3/2}
+.capshots.gray{margin-bottom:0}
+h3.subh{font-size:21px;margin:30px 0 2px}
 /* videos */
 .vids figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .vids video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
@@ -178,6 +181,13 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <figure><video src="assets/video_track.mp4" poster="assets/video_track_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">圖形追蹤</b><br>按「開始」後自動待命，圖形出現就自動跟隨。</figcaption></figure>
       <figure><video src="assets/video_captcha.mp4" poster="assets/video_captcha_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">驗證碼自動輸入</b><br>自動辨識文字、填入答案、按下確定。</figcaption></figure>
       <figure><video src="assets/video_patrol.mp4" poster="assets/video_patrol_poster.jpg" controls playsinline preload="none"></video><figcaption><b class="ui">自動巡邏</b><br>設定定點、順序和繩子，按 F10 開始循環；也可以在每個定點站著打怪。</figcaption></figure>
+    </div>
+    <h3 class="subh" id="gray">灰階版圖形也支援</h3>
+    <p class="sub">遇到灰階畫面的圖形，一樣自動偵測、自動跟隨，不用另外設定。</p>
+    <div class="grid g3 capshots gray">
+      <figure><img src="assets/gray_start.jpg" alt="灰階版圖形出現，游標自動移到圖形上" width="900" height="600" loading="lazy"><figcaption><b class="ui">圖形出現</b><br>游標自動移到圖形上，等待倒數。</figcaption></figure>
+      <figure><img src="assets/gray_follow.jpg" alt="灰階版圖形開始移動，游標持續跟隨" width="900" height="600" loading="lazy"><figcaption><b class="ui">自動跟隨</b><br>圖形開始移動、變得不明顯後，持續跟著走。</figcaption></figure>
+      <figure><img src="assets/gray_success.jpg" alt="灰階版圖形完成，畫面顯示 SUCCESS" width="900" height="600" loading="lazy"><figcaption><b class="ui">順利完成</b><br>出現 SUCCESS，滑鼠還給你、接著巡邏。</figcaption></figure>
     </div>
   </div>
 </section>
